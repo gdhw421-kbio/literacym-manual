@@ -104,6 +104,12 @@
         ko: src ? '' : x.ko,
         type: x.type || 'dot'
       };
+    }).filter(function (x) {
+      /* 그 언어에서 표시할 글이 없는 항목은 그리지 않는다.
+         예: "사이트 언어를 ○○어로 변경하세요" 는 한국어판에 필요 없으므로
+         한국어 본문(ko)을 비워 두고 영어·몽골어 번역만 둔다.
+         → 한국어판에서는 숨겨지고, 번역이 있는 언어판에만 나온다. */
+      return String(x.main == null ? '' : x.main).replace(/\s+/g, '') !== '';
     });
     return {
       title: useTr && tr && tr.title ? tr.title : step.titleKo,
